@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern headless WordPress CMS powered by HTMX">
+    <title>WordPress Headless + HTMX</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <!-- HTMX Library -->
+    <script src="https://unpkg.com/htmx.org@1.9.10" defer></script>
+
+    <!-- Application Logic -->
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🚀 WordPress Headless + HTMX</h1>
+            <p>A modern, lightweight frontend powered by HTMX and the WordPress REST API</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <button hx-get="/api/wp/v2/posts?_embed"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    hx-indicator="#loading">
+                📝 Posts
+            </button>
+            <button hx-get="/api/wp/v2/pages"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    hx-indicator="#loading">
+                📄 Pages
+            </button>
+            <button hx-get="/api/wp/v2/categories"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    hx-indicator="#loading">
+                🏷️ Categories
+            </button>
+
+            <div class="search-box">
+                <input type="search"
+                       name="search"
+                       placeholder="Search posts..."
+                       hx-get="/api/wp/v2/posts"
+                       hx-trigger="keyup changed delay:500ms"
+                       hx-target="#content"
+                       hx-indicator="#loading"
+                       hx-include="this">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div id="loading" class="loading">Loading content...</div>
+
+        <div id="content">
+            <div class="welcome">
+                <h2>Welcome to Your Headless WordPress Site</h2>
+                <p>Click on the navigation buttons above to browse posts, pages, and categories fetched from the WordPress REST API using HTMX.</p>
+                <br>
+                <button hx-get="/api/wp/v2/posts?_embed"
+                        hx-target="#content"
+                        hx-swap="innerHTML"
+                        hx-indicator="#loading"
+                        style="background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-size: 1rem;">
+                    Get Started →
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Built with WordPress REST API + HTMX + Docker</p>
+        </div>
+    </footer>
+</body>
+</html>
